@@ -1,5 +1,11 @@
 # User Guide
 
+## Guided M4 demo
+
+The `VALIDATED MOCK RESPONSE` block shows what the mock returned after the gateway checked its format and placeholders, before local restoration.
+
+From the repository root, run `python scripts/run_demo.py`. Compare the original ticket with the offline mock input and restored local output. The original name and asset ID become placeholders before the mock call and return after local validation. The email is removed and stays out of the final output. The generated namespace in the placeholders varies between runs.
+
 ## M3 privacy gateway
 
 The M3 program reads one JSON request from standard input and prints one JSON response.

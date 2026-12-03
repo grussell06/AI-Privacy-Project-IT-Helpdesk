@@ -28,9 +28,15 @@ Only synthetic data is used.
 
 ## Current milestone
 
-This repository currently contains the M3 reliability and evaluation release.
+M4 packages the M3 gateway for an offline release and terminal presentation. Run the guided demo from the repository root:
 
-M3 includes:
+```powershell
+python scripts/run_demo.py
+```
+
+The demo shows the original synthetic ticket, the mock input, the validated mock response, and the restored local output. The name and asset ID return in the final block. The email stays removed. The placeholder namespace varies per request. 
+
+The final release includes:
 
 - A complete input-to-output privacy pipeline
 - Exact name matching from a local synthetic term list
@@ -48,7 +54,7 @@ M3 includes:
 - Controlled provider timeout, error, and malformed-response handling
 - Detection precision/recall and outbound-leak evaluation
 - Prompt v1/v2 comparison using the same three synthetic cases
-- Forty-one automated tests
+- Forty-two automated tests
 - Updated design, evaluation, user guide, and assistance records
 
 A real AI API, graphical interface, and multi-turn conversation remain outside the project scope.
@@ -127,7 +133,7 @@ python -m unittest discover -s tests -v
 Expected result:
 
 ```text
-Ran 41 tests
+Ran 42 tests
 OK
 ```
 

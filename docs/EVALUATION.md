@@ -1,5 +1,9 @@
 # Evaluation
 
+## M4 release verification
+
+On November 30, 2026, a clean copy ran under Python 3.12.4. The guided demo exited successfully with no `PYTHONPATH` set. Its outbound block replaced Evan Lane and the asset ID with placeholders and omitted the email. Its local output restored the name and asset ID and still omitted the email. All 42 tests passed, including the guided demo test. The evaluation reproduced 10 TP, 1 FP, 1 FN, and one outbound occurrence of the unsupported synthetic phone number. Precision and recall were each 90.91%. The six scripted offline mock outputs reproduced v1 at 13/15 and v2 at 15/15.
+
 ## M1 planned acceptance cases
 
 All examples are synthetic. They were planned during M1 and automated for the M2 prototype.

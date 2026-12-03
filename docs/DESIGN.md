@@ -168,6 +168,18 @@ The prompt asks the provider to preserve opaque tokens, but prompt compliance is
 
 ## Language and runtime choice
 
+### M4 paradigm comparison for overlap resolution
+
+`OverlapResolver.resolve` ranks spans by decreasing length, category priority, then start position. It accepts a span only if it overlaps none already accepted. It finally sorts the winners by source position. For `Evan Lane`, the candidates are [0, 9) and [5, 9). The full name wins first. The shorter span is rejected because it intersects the accepted span.
+
+**Imperative (implemented).** The loop starts with an empty local list and appends each winner. The decision is easy to trace in a debugger because the current candidate and accepted list are visible at each iteration. Mutation is scoped to the call, and sorting creates a separate list from the input. The implementation checks each candidate against the winners so the selection can take quadratic time in the worst case.
+
+**Functional (alternative).** Sort by the same rank, then fold over the candidates with an immutable tuple of winners. The fold step returns its input tuple on a conflict, or returns a new tuple with the accepted candidate appended. With an empty tuple, the full-name candidate produces a one-element tuple and the shorter candidate returns it unchanged. The pure step can be tested directly and prior states remain inspectable. A Python tuple copies its references on each append-by-concatenation, which adds allocation and copying to the same overlap checks. The imperative loop fits this small Python component and already gives deterministic output with local state.
+
+**Object-oriented.** The existing class groups the ranking and selection rules, while its algorithm is imperative. An object-oriented alternative could inject a ranking strategy if multiple deployments needed different priorities. That would add interfaces for a rule that is currently fixed.
+
+**Logic.** Rules could express when one span outranks another and when two spans overlap. The greedy outcome still depends on conflicts with *accepted* spans, so a logic implementation would need to express ordered selection explicitly. A rule that rejects every span intersecting any higher-ranked candidate could discard a span whose higher-ranked neighbor was itself rejected.
+
 The selected implementation language is Python 3.12. The realistic alternative is TypeScript running on Node.js.
 
 | Trade-off | Python | TypeScript |
